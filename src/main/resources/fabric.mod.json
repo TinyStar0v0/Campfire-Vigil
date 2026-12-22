@@ -1,0 +1,35 @@
+{
+    "schemaVersion": 1,
+    "id": "campfirevigil",
+    "version": "${version}",
+    "name": "Campfire Vigil",
+    "description": "Rest at campfires to pass the night. Beds remain usable by default, and a config option can disable bed sleeping.",
+    "authors": [
+        "Campfire Vigil contributors",
+        "friedkeenan (original Chronopyre)"
+    ],
+    "license": "ISC",
+    "icon": "assets/campfirevigil/icon.png",
+    "environment": "*",
+    "entrypoints": {
+        "main": [
+            "io.github.campfirevigil.CampfireVigilMod"
+        ],
+        "client": [
+            "io.github.campfirevigil.CampfireVigilClientMod"
+        ]
+    },
+    "mixins": [
+        "campfirevigil.mixins.json",
+        {
+            "config": "campfirevigil.client.mixins.json",
+            "environment": "client"
+        }
+    ],
+    "depends": {
+        "fabricloader": ">=0.16.0",
+        "fabric-api": "*",
+        "minecraft": "~1.21.1",
+        "java": ">=21"
+    }
+}
