@@ -32,9 +32,9 @@ import net.minecraft.world.level.gameevent.GameEvent;
 public class SpeedTimeUpWhenResting implements RestHandler {
     private static final long DAY_LENGTH = 24000L;
     private static final long REST_TIME_SPEED = 5L;
-    private static final Component RESTING = Component.translatable("block.minecraft.campfire.rest.resting");
-    private static final Component CANCEL_RESTING = Component.translatable("block.minecraft.campfire.rest.cancel");
-    private static final String PLAYERS_RESTING = "block.minecraft.campfire.rest.players_resting";
+    private static final Component RESTING = Component.translatable("campfirevigil.rest.resting");
+    private static final Component CANCEL_RESTING = Component.translatable("campfirevigil.rest.cancel");
+    private static final String PLAYERS_RESTING = "campfirevigil.rest.players_resting";
 
     private final RestStatus restStatus = new RestStatus();
     private final RestCompletionState completionState = new RestCompletionState();
@@ -204,3 +204,4 @@ public class SpeedTimeUpWhenResting implements RestHandler {
         }
     }
 }
+

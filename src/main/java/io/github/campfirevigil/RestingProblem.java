@@ -3,11 +3,11 @@ package io.github.campfirevigil;
 import net.minecraft.network.chat.Component;
 
 public enum RestingProblem {
-    ALREADY_RESTING("block.minecraft.campfire.rest.already_resting"),
-    IMPOSSIBLE("block.minecraft.campfire.rest.impossible"),
-    NOT_POSSIBLE_NOW("block.minecraft.campfire.rest.not_possible_now"),
-    NOT_ALLOWED_IN_DIMENSION("block.minecraft.campfire.rest.not_allowed_in_dimension"),
-    UNLIT("block.minecraft.campfire.rest.unlit");
+    ALREADY_RESTING("campfirevigil.rest.already_resting"),
+    IMPOSSIBLE("campfirevigil.rest.impossible"),
+    NOT_POSSIBLE_NOW("campfirevigil.rest.not_possible_now"),
+    NOT_ALLOWED_IN_DIMENSION("campfirevigil.rest.not_allowed_in_dimension"),
+    UNLIT("campfirevigil.rest.unlit");
 
     public final Component message;
 
@@ -15,3 +15,4 @@ public enum RestingProblem {
         this.message = Component.translatable(key);
     }
 }
+
