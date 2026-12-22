@@ -1,10 +1,6 @@
 package io.github.campfirevigil.mixin;
 
-import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-
+import io.github.campfirevigil.RestInteraction;
 import io.github.campfirevigil.Rester;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionResult;
@@ -14,6 +10,10 @@ import net.minecraft.world.level.block.CampfireBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(BlockBehaviour.class)
 public class RestAtCampfire {
@@ -27,6 +27,10 @@ public class RestAtCampfire {
         CallbackInfoReturnable<InteractionResult> cir
     ) {
         if (!((Object) this instanceof CampfireBlock)) {
+            return;
+        }
+
+        if (!RestInteraction.canStartResting(player.getMainHandItem())) {
             return;
         }
 

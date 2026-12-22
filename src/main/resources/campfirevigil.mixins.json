@@ -1,20 +1,19 @@
 {
-    "required": true,
-    "minVersion": "0.8",
-    "package": "io.github.campfirevigil.mixin",
-    "compatibilityLevel": "JAVA_21",
-    "mixins": [
-        "AddRestingToPlayer",
-        "SpecializeRestingForServerPlayer",
-        "SpeedTimeUpWhenResting",
-        "RestAtCampfire",
-        "UpdateRestersOnSleepingListChange",
-        "CampfireUnlitByDefault",
-        "ServerPlayerBedAccessor",
-        "DisableSleeping",
-        "CatRelaxByCampfire"
-    ],
-    "injectors": {
-        "defaultRequire": 1
-    }
+  "required": true,
+  "minVersion": "0.8",
+  "package": "io.github.campfirevigil.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "AddRestingToPlayer",
+    "SpecializeRestingForServerPlayer",
+    "SpeedTimeUpWhenResting",
+    "RestAtCampfire",
+    "UpdateRestersOnSleepingListChange",
+    "ServerPlayerBedAccessor",
+    "DisableSleeping",
+    "CatRelaxByCampfire"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
 }

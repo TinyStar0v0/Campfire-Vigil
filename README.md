@@ -12,6 +12,7 @@ Campfire Vigil is a community continuation of the original [Chronopyre](https://
 - Bed sleeping can be disabled in the configuration file. When disabled, beds can still be used to set the respawn point, but players cannot sleep in them.
 - `playersSleepingPercentage` counts **both** bed sleepers and campfire resters toward the night-skip threshold.
 - When a night is successfully skipped with at least one player resting at a campfire, every campfire still in use at dawn is automatically extinguished.
+- Campfires are placed lit like vanilla. Once extinguished after a campfire-assisted night skip, they can be relit with flint and steel.
 - Canceling rest or leaving a campfire does not immediately extinguish it. Campfires only go out after a successful campfire-assisted night skip.
 - Multiplayer rest status messages, phantom timer handling, cats relaxing by campfires, tent structures, loot tables, and translations are preserved.
 
@@ -65,3 +66,4 @@ The built mod jar is written to `build/libs/campfirevigil-1.0.0+1.21.1.jar`.
 This project is licensed under the ISC License. See `LICENSE` and `NOTICE` for details.
 
 This is a community continuation and is not officially affiliated with or endorsed by the original author.
+
