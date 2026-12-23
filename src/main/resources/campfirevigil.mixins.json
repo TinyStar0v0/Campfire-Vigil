@@ -9,8 +9,7 @@
     "SpeedTimeUpWhenResting",
     "RestAtCampfire",
     "UpdateRestersOnSleepingListChange",
-    "ServerPlayerBedAccessor",
-    "DisableSleeping",
+    "CampfireUnlitByDefault",
     "CatRelaxByCampfire"
   ],
   "injectors": {

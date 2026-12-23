@@ -1,6 +1,9 @@
 package io.github.campfirevigil;
 
+import java.nio.file.Path;
+
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.core.BlockPos;
@@ -13,14 +16,25 @@ public class CampfireVigilMod implements ModInitializer {
     public static final String MOD_ID = "campfirevigil";
     public static final CustomPacketPayload.Type<DowseCampfirePayload> DOWSE_CAMPFIRE =
         new CustomPacketPayload.Type<>(ResourceLocation.fromNamespaceAndPath(MOD_ID, "dowse_campfire"));
-    public static ModConfig config = ModConfig.defaults();
+
+    public static Path configPath = FabricLoader.getInstance().getConfigDir().resolve(MOD_ID + ".json");
+    public static ModConfig config = ModConfig.loadOrCreate(configPath);
 
     @Override
     public void onInitialize() {
-        config = ModConfig.loadOrCreate(
-            FabricLoader.getInstance().getConfigDir().resolve(MOD_ID + ".json")
-        );
+        reloadConfig();
         PayloadTypeRegistry.playS2C().register(DOWSE_CAMPFIRE, DowseCampfirePayload.STREAM_CODEC);
+        CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) ->
+            CampfireVigilCommand.register(dispatcher)
+        );
+    }
+
+    public static void reloadConfig() {
+        config = ModConfig.loadOrCreate(configPath);
+    }
+
+    public static boolean saveConfig() {
+        return ModConfig.save(configPath, config);
     }
 
     public record DowseCampfirePayload(BlockPos pos) implements CustomPacketPayload {

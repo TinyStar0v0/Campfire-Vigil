@@ -10,6 +10,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 
+import io.github.campfirevigil.CampfireRestRange;
+import io.github.campfirevigil.CampfireVigilMod;
 import io.github.campfirevigil.Rester;
 import io.github.campfirevigil.RestingProblem;
 import net.minecraft.core.BlockPos;
@@ -71,9 +73,13 @@ public abstract class AddRestingToPlayer extends LivingEntity implements Rester 
 
     private boolean campfireInRange(double radius, BlockPos pos) {
         final var center = Vec3.atCenterOf(pos);
-        return Math.abs(this.getX() - center.x) <= radius
-            && Math.abs(this.getY() - center.y) <= radius
-            && Math.abs(this.getZ() - center.z) <= radius;
+        final double playerCenterY = this.getY() + this.getBbHeight() / 2.0D;
+        return CampfireRestRange.isWithin(
+            this.getX() - center.x,
+            playerCenterY - center.y,
+            this.getZ() - center.z,
+            radius
+        );
     }
 
     private boolean checkCampfireIsValid() {
@@ -85,7 +91,7 @@ public abstract class AddRestingToPlayer extends LivingEntity implements Rester 
             if (!state.getValue(CampfireBlock.LIT)) {
                 return false;
             }
-            return this.campfireInRange(0.5D + state.getLightEmission() / 2.0D, pos);
+            return this.campfireInRange(CampfireVigilMod.config.campfireRestRadius, pos);
         }).orElse(false);
     }
 

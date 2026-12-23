@@ -8,12 +8,20 @@ public final class RestNightClock {
     }
 
     private final long dayLength;
-    private final long step;
+    private long step;
     private long targetTime = -1L;
 
     public RestNightClock(long dayLength, long step) {
         this.dayLength = dayLength;
-        this.step = step;
+        this.step = Math.max(1L, step);
+    }
+
+    public void setStep(long step) {
+        this.step = Math.max(1L, step);
+    }
+
+    public long step() {
+        return this.step;
     }
 
     public TickResult tick(long currentTime, boolean enoughCombinedRest) {

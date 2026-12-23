@@ -14,6 +14,7 @@ import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 
 import io.github.campfirevigil.CampfireVigilMod;
 import io.github.campfirevigil.RestCompletionState;
+import io.github.campfirevigil.RestEligibility;
 import io.github.campfirevigil.RestHandler;
 import io.github.campfirevigil.RestNightClock;
 import io.github.campfirevigil.RestStatus;
@@ -31,14 +32,14 @@ import net.minecraft.world.level.gameevent.GameEvent;
 @Mixin(ServerLevel.class)
 public class SpeedTimeUpWhenResting implements RestHandler {
     private static final long DAY_LENGTH = 24000L;
-    private static final long REST_TIME_SPEED = 5L;
     private static final Component RESTING = Component.translatable("campfirevigil.rest.resting");
     private static final Component CANCEL_RESTING = Component.translatable("campfirevigil.rest.cancel");
     private static final String PLAYERS_RESTING = "campfirevigil.rest.players_resting";
 
     private final RestStatus restStatus = new RestStatus();
     private final RestCompletionState completionState = new RestCompletionState();
-    private final RestNightClock nightClock = new RestNightClock(DAY_LENGTH, REST_TIME_SPEED);
+    private final RestNightClock nightClock = new RestNightClock(DAY_LENGTH, CampfireVigilMod.config.restTimeSpeed);
+    private boolean completingMorning;
 
     private ServerLevel level() {
         return (ServerLevel) (Object) this;
@@ -52,10 +53,14 @@ public class SpeedTimeUpWhenResting implements RestHandler {
     private void announceRestStatus() {
         final var level = this.level();
         final int percentage = level.getGameRules().getInt(GameRules.RULE_PLAYERS_SLEEPING_PERCENTAGE);
+        final boolean bedRestMode = !CampfireVigilMod.config.allowBedSleeping;
+        final boolean hasCustomRest = this.restStatus.campfireResters() > 0
+            || (bedRestMode && this.restStatus.bedSleepers() > 0);
+
         final Component message;
-        if (this.restStatus.areEnoughResting(percentage) && this.restStatus.campfireResters() > 0) {
+        if (hasCustomRest && this.restStatus.areEnoughResting(percentage)) {
             message = RESTING;
-        } else if (this.restStatus.campfireResters() <= 0) {
+        } else if (!hasCustomRest) {
             message = CANCEL_RESTING;
         } else {
             message = Component.translatable(
@@ -92,9 +97,10 @@ public class SpeedTimeUpWhenResting implements RestHandler {
             }
         }
 
-        final boolean shouldAnnounce = this.restStatus.update(participants);
+        final boolean bedRestMode = !CampfireVigilMod.config.allowBedSleeping;
+        final boolean shouldAnnounce = this.restStatus.update(participants, bedRestMode);
         this.completionState.syncActive(this.restStatus.activeCampfirePositions());
-        if (shouldAnnounce) {
+        if (shouldAnnounce && !this.completingMorning) {
             this.announceRestStatus();
         }
     }
@@ -152,6 +158,17 @@ public class SpeedTimeUpWhenResting implements RestHandler {
         return this.nightClock.isAccelerating() ? false : original;
     }
 
+    @ModifyExpressionValue(
+        at = @At(
+            value = "INVOKE",
+            target = "Lnet/minecraft/server/players/SleepStatus;areEnoughSleeping(I)Z"
+        ),
+        method = "tick"
+    )
+    private boolean shouldUseVanillaBedNightSkip(boolean original) {
+        return CampfireVigilMod.config.allowBedSleeping ? original : false;
+    }
+
     @Shadow
     private void resetWeatherCycle() {
         throw new AssertionError();
@@ -174,12 +191,26 @@ public class SpeedTimeUpWhenResting implements RestHandler {
         final var level = this.level();
         final long currentTime = level.getLevelData().getDayTime();
         final int percentage = level.getGameRules().getInt(GameRules.RULE_PLAYERS_SLEEPING_PERCENTAGE);
-        final boolean enoughCombinedRest = this.restStatus.areEnoughResting(percentage)
-            && this.restStatus.campfireResters() > 0;
+        final boolean bedRestMode = !CampfireVigilMod.config.allowBedSleeping;
+        final boolean enoughCombinedRest = RestEligibility.canAccelerate(
+            this.restStatus,
+            bedRestMode,
+            percentage
+        );
 
+        this.nightClock.setStep(CampfireVigilMod.config.restTimeSpeed);
         final var result = this.nightClock.tick(currentTime, enoughCombinedRest);
         if (!enoughCombinedRest && level.isDay()) {
             this.completionState.cancelNight();
+        }
+        if (!enoughCombinedRest && level.isDay() && !CampfireVigilMod.config.allowBedSleeping
+            && this.restStatus.bedSleepers() > 0) {
+            this.completingMorning = true;
+            try {
+                this.wakeUpAllPlayers();
+            } finally {
+                this.completingMorning = false;
+            }
         }
         if (result.newTime() != null) {
             this.setAndBroadcastDayTime(result.newTime());
@@ -191,8 +222,13 @@ public class SpeedTimeUpWhenResting implements RestHandler {
         final boolean skippedByCampfire = this.completionState.finishMorning();
         final Set<BlockPos> toExtinguish = this.completionState.consumePendingExtinguish();
 
-        this.wakeUpAllPlayers();
-        this.rouseRestingPlayers();
+        this.completingMorning = true;
+        try {
+            this.wakeUpAllPlayers();
+            this.rouseRestingPlayers();
+        } finally {
+            this.completingMorning = false;
+        }
 
         if (skippedByCampfire) {
             for (final var pos : toExtinguish) {
