@@ -1,0 +1,13 @@
+{
+    "campfirevigil.rest.resting": "正在休息，等待天亮……",
+    "campfirevigil.rest.cancel": "已取消休息",
+    "campfirevigil.rest.players_resting": "%d/%d 名玩家正在休息",
+    "campfirevigil.rest.already_resting": "你已经在另一个篝火旁休息了",
+    "campfirevigil.rest.impossible": "无论怎么休息都无法跳过这段时间",
+    "campfirevigil.rest.not_allowed_in_dimension": "你不能在这个维度休息",
+    "campfirevigil.rest.unlit": "你现在不能休息；篝火没有点燃",
+    "campfirevigil.rest.not_possible_now": "你只能在夜晚或雷暴期间休息",
+    "campfirevigil.command.reloaded": "Campfire Vigil 配置已重新加载。",
+    "campfirevigil.command.set": "%s = %s",
+    "campfirevigil.command.set_not_saved": "%s = %s（未保存到磁盘）"
+}

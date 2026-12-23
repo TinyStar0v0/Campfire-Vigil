@@ -6,6 +6,8 @@
     "campfirevigil.rest.impossible": "İstirahat ederek vakit geçirmek imkansız",
     "campfirevigil.rest.not_allowed_in_dimension": "Bu boyutta istirahat edemezsin",
     "campfirevigil.rest.unlit": "İstirahat edebilmek için kamp ateşini yakmalısın",
-    "campfirevigil.rest.not_possible_now": "Sadece gece veya sağanak yağışlı iken istirahat edebilirsin"
+    "campfirevigil.rest.not_possible_now": "Sadece gece veya sağanak yağışlı iken istirahat edebilirsin",
+    "campfirevigil.command.reloaded": "Campfire Vigil yapılandırması yeniden yüklendi.",
+    "campfirevigil.command.set": "%s = %s",
+    "campfirevigil.command.set_not_saved": "%s = %s (diske kaydedilmedi)"
 }
-

@@ -1,0 +1,13 @@
+{
+    "campfirevigil.rest.resting": "Отдыхаем до утра...",
+    "campfirevigil.rest.cancel": "Отдых отменён",
+    "campfirevigil.rest.players_resting": "%d/%d игроков отдыхают",
+    "campfirevigil.rest.already_resting": "Вы уже отдыхаете у другого костра",
+    "campfirevigil.rest.impossible": "Никакой отдых не поможет скоротать время",
+    "campfirevigil.rest.not_allowed_in_dimension": "В этом измерении нельзя отдыхать",
+    "campfirevigil.rest.unlit": "Сейчас нельзя отдыхать: костёр не разожжён",
+    "campfirevigil.rest.not_possible_now": "Отдыхать можно только ночью или во время грозы",
+    "campfirevigil.command.reloaded": "Конфигурация Campfire Vigil перезагружена.",
+    "campfirevigil.command.set": "%s = %s",
+    "campfirevigil.command.set_not_saved": "%s = %s (не сохранено на диск)"
+}

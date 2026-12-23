@@ -1,0 +1,13 @@
+{
+    "campfirevigil.rest.resting": "Descansando hasta el amanecer...",
+    "campfirevigil.rest.cancel": "Se ha cancelado el descanso",
+    "campfirevigil.rest.players_resting": "%d/%d jugadores descansando",
+    "campfirevigil.rest.already_resting": "Ya estás descansando junto a otra hoguera",
+    "campfirevigil.rest.impossible": "No importa cuánto descanses, el tiempo no pasará",
+    "campfirevigil.rest.not_allowed_in_dimension": "No puedes descansar en esta dimensión",
+    "campfirevigil.rest.unlit": "Ahora no puedes descansar; la hoguera está apagada",
+    "campfirevigil.rest.not_possible_now": "Solo puedes descansar de noche o durante una tormenta",
+    "campfirevigil.command.reloaded": "La configuración de Campfire Vigil se ha recargado.",
+    "campfirevigil.command.set": "%s = %s",
+    "campfirevigil.command.set_not_saved": "%s = %s (no se ha guardado en el disco)"
+}

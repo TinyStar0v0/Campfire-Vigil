@@ -52,7 +52,7 @@ public final class CampfireVigilCommand {
     private static int reloadConfig(CommandContext<CommandSourceStack> context) {
         CampfireVigilMod.reloadConfig();
         context.getSource().sendSuccess(
-            () -> Component.literal("Campfire Vigil config reloaded."),
+            () -> Component.translatable("campfirevigil.command.reloaded"),
             true
         );
         return Command.SINGLE_SUCCESS;
@@ -84,12 +84,13 @@ public final class CampfireVigilCommand {
 
     private static int finishSetting(CommandContext<CommandSourceStack> context, String name, Object value) {
         final boolean saved = CampfireVigilMod.saveConfig();
-        final String suffix = saved ? "" : " (not saved to disk)";
+        final String key = saved
+            ? "campfirevigil.command.set"
+            : "campfirevigil.command.set_not_saved";
         context.getSource().sendSuccess(
-            () -> Component.literal(name + " = " + value + suffix),
+            () -> Component.translatable(key, name, String.valueOf(value)),
             true
         );
         return Command.SINGLE_SUCCESS;
     }
 }
-

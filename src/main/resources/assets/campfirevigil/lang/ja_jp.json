@@ -1,0 +1,13 @@
+{
+    "campfirevigil.rest.resting": "朝まで休息中...",
+    "campfirevigil.rest.cancel": "休息がキャンセルされました",
+    "campfirevigil.rest.players_resting": "%d/%d 人が休息中",
+    "campfirevigil.rest.already_resting": "すでに別の焚き火で休息しています",
+    "campfirevigil.rest.impossible": "どれだけ休息しても時間を進められません",
+    "campfirevigil.rest.not_allowed_in_dimension": "このディメンションでは休息できません",
+    "campfirevigil.rest.unlit": "今は休息できません。焚き火が点火されていません",
+    "campfirevigil.rest.not_possible_now": "休息できるのは夜または雷雨のときだけです",
+    "campfirevigil.command.reloaded": "Campfire Vigil の設定を再読み込みしました。",
+    "campfirevigil.command.set": "%s = %s",
+    "campfirevigil.command.set_not_saved": "%s = %s（ディスクに保存されませんでした）"
+}

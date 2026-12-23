@@ -69,6 +69,19 @@ All commands are under `/campfirevigil`:
 
 Restarting or reloading is not required for most commands.
 
+## Languages
+
+Campfire Vigil includes localized rest prompts and command feedback for:
+
+- English (`en_us`)
+- Simplified Chinese (`zh_cn`)
+- Japanese (`ja_jp`)
+- Korean (`ko_kr`)
+- Spanish (`es_es`, `es_mx`)
+- Russian (`ru_ru`)
+
+Existing Turkish (`tr_tr`) and Ukrainian (`uk_ua`) translations are preserved.
+
 ## Changes from Chronopyre
 
 - New project name and identifiers: `Campfire Vigil` / `campfirevigil`.

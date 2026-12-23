@@ -1,0 +1,13 @@
+{
+    "campfirevigil.rest.resting": "아침까지 휴식 중...",
+    "campfirevigil.rest.cancel": "휴식이 취소되었습니다",
+    "campfirevigil.rest.players_resting": "%d/%d명의 플레이어가 휴식 중",
+    "campfirevigil.rest.already_resting": "이미 다른 모닥불에서 휴식하고 있습니다",
+    "campfirevigil.rest.impossible": "아무리 쉬어도 시간을 보낼 수 없습니다",
+    "campfirevigil.rest.not_allowed_in_dimension": "이 차원에서는 휴식할 수 없습니다",
+    "campfirevigil.rest.unlit": "지금은 휴식할 수 없습니다. 모닥불이 꺼져 있습니다",
+    "campfirevigil.rest.not_possible_now": "밤이나 뇌우 중에만 휴식할 수 있습니다",
+    "campfirevigil.command.reloaded": "Campfire Vigil 설정을 다시 불러왔습니다.",
+    "campfirevigil.command.set": "%s = %s",
+    "campfirevigil.command.set_not_saved": "%s = %s (디스크에 저장되지 않음)"
+}

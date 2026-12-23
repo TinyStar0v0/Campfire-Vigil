@@ -6,5 +6,8 @@
     "campfirevigil.rest.impossible": "No amount of rest can pass the time",
     "campfirevigil.rest.not_allowed_in_dimension": "You may not rest in this dimension",
     "campfirevigil.rest.unlit": "You may not rest now; the campfire is unlit",
-    "campfirevigil.rest.not_possible_now": "You may only rest at night or during thunderstorms"
+    "campfirevigil.rest.not_possible_now": "You may only rest at night or during thunderstorms",
+    "campfirevigil.command.reloaded": "Campfire Vigil config reloaded.",
+    "campfirevigil.command.set": "%s = %s",
+    "campfirevigil.command.set_not_saved": "%s = %s (not saved to disk)"
 }
