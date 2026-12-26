@@ -8,7 +8,7 @@
     "Campfire Vigil contributors",
     "friedkeenan (original Chronopyre)"
   ],
-  "license": "MIT",
+  "license": "GPL-3.0-or-later",
   "icon": "assets/campfirevigil/icon.png",
   "environment": "*",
   "entrypoints": {

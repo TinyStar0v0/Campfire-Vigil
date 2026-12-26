@@ -108,7 +108,7 @@ Campfire Vigil（篝火守夜）是一个适用于 **Minecraft 1.21.1**（Fabric
 
 ### 许可
 
-代码以 **MIT** 发布，见 [LICENSE](LICENSE)。
+代码以 **GPL-3.0**（或更新版本）发布，见 [LICENSE](LICENSE)。
 
 原始 [Chronopyre](https://github.com/friedkeenan/chronopyre) 部分由 friedkeenan 以 ISC 协议发布，版权与许可声明及变更说明见 [NOTICE.md](NOTICE.md)。
 

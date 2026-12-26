@@ -18,8 +18,8 @@ THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH RE
 
 ## License of this continuation
 
-Campfire Vigil modifications and additions are released under the MIT License; see [LICENSE](LICENSE).
-The combined work is distributed under the MIT License, while the original Chronopyre portions remain available under the ISC License above.
+Campfire Vigil modifications and additions are released under the GNU General Public License v3 or later (GPL-3.0-or-later); see [LICENSE](LICENSE).
+The combined work is distributed under GPL-3.0-or-later; the original Chronopyre portions remain available under the ISC License above (ISC is GPL-compatible).
 
 ## Third-party components
 
